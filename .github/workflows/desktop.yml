@@ -25,6 +25,19 @@ jobs:
         working-directory: desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Verify the server is inside the installer
+        working-directory: desktop
+        shell: bash
+        run: |
+          found=0
+          while IFS= read -r f; do
+            d=$(dirname "$f"); found=1
+            echo "Checking $d"
+            for need in ".next/server" ".next/static" "node_modules/next"; do
+              if [ ! -e "$d/$need" ]; then echo "MISSING $need in $d"; exit 1; fi
+            done
+          done < <(find dist \( -path "*/resources/server/server.js" -o -path "*/Resources/server/server.js" \))
+          if [ "$found" = 0 ]; then echo "No bundled server found"; exit 1; fi
       - uses: actions/upload-artifact@v4
         with:
           name: hometrack-${{ matrix.os }}
