@@ -29,3 +29,4 @@ Everything is stored in the browser's localStorage under `hometrack:quotations`,
 
 ## Deploying to Vercel
 Import the repo; the defaults (Next.js, `npm run build`) are correct. No environment variables are needed.
+# hometrack-demo
