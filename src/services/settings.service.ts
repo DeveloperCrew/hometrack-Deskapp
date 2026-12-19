@@ -129,9 +129,24 @@ export function importBackup(text: string): void {
   if (parsed.app !== "hometrack-billing" || !parsed.data) throw new Error("That file is not a Hometrack backup.");
   for (const k of DATA_KEYS) if (parsed.data[k] != null) writeStorage(k, parsed.data[k]);
   window.dispatchEvent(new Event("hometrack:settings"));
+  window.dispatchEvent(new Event("hometrack:data"));
 }
 
-/** Clears quotations and invoices so the demo data is seeded again. Settings are kept. */
-export function clearDocuments(): void {
-  for (const k of ["quotations", "invoices"]) window.localStorage.removeItem(`hometrack:${k}`);
+/**
+ * Wipes everything the app keeps in this browser: quotations, invoices, receipt numbers, the unfinished
+ * quotation draft and all settings (profile, business, images, bank, terms), which go back to their defaults.
+ * Quotations and invoices are saved as empty lists rather than removed, because a missing list loads the demo data.
+ */
+export function clearAllData(): void {
+  const ls = window.localStorage;
+  const ours: string[] = [];
+  for (let n = 0; n < ls.length; n++) {
+    const k = ls.key(n);
+    if (k?.startsWith("hometrack:")) ours.push(k);
+  }
+  for (const k of ours) ls.removeItem(k);
+  writeStorage("quotations", []);
+  writeStorage("invoices", []);
+  window.dispatchEvent(new Event("hometrack:settings"));
+  window.dispatchEvent(new Event("hometrack:data"));
 }

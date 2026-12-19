@@ -8,11 +8,15 @@ export function useInvoices() {
   const [list, setList] = useState<Invoice[]>([]);
   const [loading, setLoading] = useState(true);
 
+  // Loads on mount, and again when everything is cleared or a backup is restored.
   useEffect(() => {
-    invoiceService.list().then((data) => {
+    const load = () => invoiceService.list().then((data) => {
       setList(data);
       setLoading(false);
     });
+    load();
+    window.addEventListener("hometrack:data", load);
+    return () => window.removeEventListener("hometrack:data", load);
   }, []);
 
   /** Swap in a bill that changed (a payment, a cancellation) so lists and totals follow. */

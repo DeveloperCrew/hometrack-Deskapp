@@ -25,8 +25,7 @@ npm run build   # production build, the same one Vercel runs
 - `src/styles/tokens.css` design tokens (colors, radius, spacing)
 
 ## Data
-Everything is stored in the browser's localStorage under `hometrack:quotations`, `hometrack:invoices` and `hometrack:settings`. Demo data is seeded on first load; clear the keys in DevTools (or use Settings > Your data) to start over. Each visitor and each browser has its own copy. There is no login.
+Everything is stored in the browser's localStorage under `hometrack:quotations`, `hometrack:invoices` and `hometrack:settings`. Demo data is seeded on first load. Settings > Your data > Clear all data empties the whole app, and the demo data does not come back. To get the demo data back, remove the three keys in DevTools (Application > Local Storage), or restore a backup. Each visitor and each browser has its own copy. There is no login.
 
 ## Deploying to Vercel
 Import the repo; the defaults (Next.js, `npm run build`) are correct. No environment variables are needed.
-# hometrack-demo

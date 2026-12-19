@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Database, Download, Trash2, Upload } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
-import { clearDocuments, exportBackup, importBackup } from "@/services/settings.service";
+import { clearAllData, exportBackup, importBackup } from "@/services/settings.service";
 import styles from "./Sections.module.css";
 
 export function DataSection({ onRestored }: { onRestored: () => void }) {
@@ -34,9 +34,10 @@ export function DataSection({ onRestored }: { onRestored: () => void }) {
   };
 
   const wipe = () => {
-    clearDocuments();
+    clearAllData();
     setConfirming(false);
-    toast("Quotations and invoices cleared. Demo data will load again.", "info");
+    onRestored();
+    toast("All data cleared. The app is now empty.", "info");
   };
 
   return (
@@ -65,16 +66,16 @@ export function DataSection({ onRestored }: { onRestored: () => void }) {
         <section className={`${styles.action} ${styles.danger}`}>
           <div className={styles.actionHead}>
             <span className={styles.actionIcon}><Trash2 size={18} /></span>
-            <h2 className={styles.rowTitle}>Clear quotations and invoices</h2>
-            <p className={styles.rowHint}>Cannot be undone. Your settings are kept.</p>
+            <h2 className={styles.rowTitle}>Clear all data</h2>
+            <p className={styles.rowHint}>Deletes every quotation, invoice, receipt and setting stored in this browser. Cannot be undone, so download a backup first.</p>
           </div>
           {confirming ? (
             <div className={styles.confirm}>
               <Button variant="ghost" onClick={() => setConfirming(false)}>Keep my data</Button>
-              <button type="button" className={styles.destroy} onClick={wipe}><Trash2 size={15} /> Yes, clear everything</button>
+              <button type="button" className={styles.destroy} onClick={wipe}><Trash2 size={15} /> Yes, delete everything</button>
             </div>
           ) : (
-            <button type="button" className={styles.destroyGhost} onClick={() => setConfirming(true)}><Trash2 size={15} /> Clear data…</button>
+            <button type="button" className={styles.destroyGhost} onClick={() => setConfirming(true)}><Trash2 size={15} /> Clear all data…</button>
           )}
         </section>
       </div>
