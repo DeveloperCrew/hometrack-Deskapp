@@ -1,0 +1,35 @@
+:root {
+  --bg: #e9ebef;
+  --surface: #ffffff;
+  --surface-muted: #f6f7f9;
+  --line: #eceef1;
+  --ink: #15171c;
+  --ink-soft: #5d6370;
+  --ink-faint: #9096a3;
+  --brand: #d3232f;
+  --accent: #f0643a;
+  --accent-bg: #fff0ea;
+  --ok: #1f9d63;
+  --ok-bg: #e5f5ec;
+  --warn: #c27a0a;
+  --warn-bg: #fdf1dc;
+  --bad: #d3232f;
+  --bad-bg: #fde8ea;
+  --info: #3558c8;
+  --info-bg: #e8edfb;
+  --neutral-bg: #eef0f3;
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --shadow: 0 0 0 1px rgb(20 23 30 / 4%), 0 10px 30px rgb(20 23 30 / 6%);
+  --sidebar-w: 244px;
+  --topbar-h: 62px;
+  --indigo: #5645d4;
+  --indigo-bg: #efedfc;
+  --gap: 14px;
+  /* Tables: outer edge lines up with the 20px card padding; cells breathe 16 / 14 */
+  --table-edge: 20px;
+  --table-x: 16px;
+  --table-y: 14px;
+}

@@ -1,0 +1,36 @@
+@import "../styles/tokens.css";
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: #fff; }
+  [data-print-hide] { display: none !important; }
+  [data-app-main] { margin: 0 !important; padding: 0 !important; gap: 0 !important; }
+  [data-app-content] { padding: 0 !important; gap: 0 !important; }
+  /* The app shell is a full-height flex column on screen. Left alone it adds an empty sheet after the report. */
+  html, body { height: auto !important; }
+  [data-app-shell], [data-app-main], [data-app-content] { display: block !important; min-height: 0 !important; height: auto !important; }
+  /* Printing a report: only the report document prints. Everything else in <body> is removed from the layout. */
+  body[data-printing="report"] > *:not([data-report-doc]) { display: none !important; }
+  body[data-printing="report"] { margin: 0; padding: 0; background: #fff; }
+}
+
+/* Printed reports: every sheet is A4 portrait, overview and tables alike. Page numbers show in browsers that support margin boxes. */
+@page report { size: A4 portrait; margin: 12mm 12mm 16mm; @bottom-left { content: "Hometrack Automation"; font: 8pt sans-serif; color: #8a909c; } @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt sans-serif; color: #8a909c; } }
+@media print {
+  [data-print-page="report"] { page: report; }
+}

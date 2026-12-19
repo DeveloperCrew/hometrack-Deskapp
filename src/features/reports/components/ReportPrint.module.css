@@ -1,0 +1,69 @@
+/* The printed report. Not shown on screen. */
+.doc { display: none; }
+
+@media print {
+  .doc { --orange: #ff8427; --black: #02130d; --ink: #1b1d22; --soft: #5d6370; --line: #e3e5e8; display: block; color: var(--ink); font-size: 9pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff; }
+
+  /* Letterhead: black band, white logo, orange accent, as on the invoice */
+  .banner { position: relative; height: 28mm; border-radius: 2.5mm; overflow: hidden; display: flex; align-items: center; justify-content: space-between; padding: 0 9mm; color: #fff; break-inside: avoid; }
+  .shape { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .logo { position: relative; height: 15mm; width: auto; filter: brightness(0) invert(1); }
+  .heading { position: relative; text-align: right; }
+  .kicker { display: block; font-size: 8pt; font-weight: 800; letter-spacing: 0.22em; color: var(--orange); }
+  .title { margin: 1mm 0 0; font-size: 19pt; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+
+  /* Who, when, which period */
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1.6fr; gap: 6mm; margin: 5mm 0 0; padding: 0 1mm 4mm; border-bottom: 0.3mm solid var(--line); }
+  .meta dt { font-size: 7pt; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
+  .meta dd { margin: 0.5mm 0 0; font-size: 9.5pt; font-weight: 700; }
+  .meta small { display: block; font-size: 8pt; font-weight: 500; color: var(--soft); }
+
+  /* Key figures: one bordered strip */
+  .stats { display: grid; margin-top: 5mm; border: 0.3mm solid var(--line); border-radius: 2.5mm; overflow: hidden; break-inside: avoid; }
+  .stat { padding: 3.5mm 4.5mm; border-left: 0.3mm solid var(--line); min-width: 0; }
+  .stat:first-child { border-left: 0; border-top: 0; box-shadow: inset 1.1mm 0 0 var(--orange); padding-left: 5.5mm; }
+  .statLabel { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft); }
+  .statValue { margin: 1mm 0 0.5mm; font-size: 14pt; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .statNote { font-size: 8pt; color: var(--soft); }
+  .late { color: #cd2431; font-weight: 700; }
+
+  .section { margin: 7mm 0 3.5mm; padding-bottom: 1.6mm; border-bottom: 0.6mm solid var(--orange); font-size: 10.5pt; font-weight: 800; letter-spacing: 0.04em; color: var(--black); break-after: avoid; }
+
+  /* Overview */
+  .chart { break-inside: avoid; }
+  .chart svg { display: block; width: 100%; height: auto; max-height: 62mm; }
+  .legend { display: flex; justify-content: center; align-items: center; gap: 2mm; font-size: 8pt; font-weight: 600; color: var(--soft); margin: 1mm 0 5mm; }
+  .legend i { width: 2.4mm; height: 2.4mm; border-radius: 0.6mm; }
+  .legend i + i { margin-left: 4mm; }
+  .inv { background: var(--black); }
+  .rec { background: #1f9d63; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; align-items: stretch; }
+  .cards > section { box-shadow: none; border: 0.3mm solid var(--line); border-radius: 2.5mm; padding: 4mm 4.5mm; break-inside: avoid; }
+  .cards a { color: inherit; }
+
+  /* Tables: portrait A4 gives 186mm of width, so type is a little smaller and long text wraps instead of overflowing */
+  .table { width: 100%; border-collapse: collapse; font-size: 7.8pt; }
+  .table thead { display: table-header-group; }
+  .table th { background: var(--black); color: #fff; text-align: left; font-size: 6.6pt; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; padding: 2.2mm 1.6mm; }
+  .table th:first-child { border-top-left-radius: 1.5mm; padding-left: 2.2mm; }
+  .table th:last-child { border-top-right-radius: 1.5mm; padding-right: 2.2mm; }
+  .table td { padding: 2mm 1.6mm; border-bottom: 0.25mm solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  .table td:first-child { padding-left: 2.2mm; }
+  .table td:last-child { padding-right: 2.2mm; }
+  .dense { font-size: 7pt; }
+  .dense th { font-size: 6pt; letter-spacing: 0.02em; padding: 2mm 1.2mm; }
+  .dense td { padding: 1.8mm 1.2mm; }
+  .date { white-space: nowrap; overflow-wrap: normal; }
+  .table tbody tr { break-inside: avoid; }
+  .table tbody tr:nth-child(even) { background: #f7f8fa; }
+  .num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-wrap: normal; }
+  .first { font-weight: 800; white-space: nowrap; overflow-wrap: normal; }
+  .late td { color: #cd2431; }
+  .muted td { color: #9aa0ab; text-decoration: line-through; }
+  .muted td:first-child { text-decoration: none; }
+  .table .total td { background: #fff1e6 !important; border-top: 0.6mm solid var(--orange); border-bottom: 0; font-size: 9pt; font-weight: 800; color: var(--black); }
+  .empty { padding: 10mm 0; text-align: center; color: var(--soft); }
+  .note { margin-top: 3mm; font-size: 8pt; font-style: italic; color: var(--soft); }
+
+  .end { display: flex; break-before: avoid; justify-content: space-between; gap: 8mm; margin-top: 8mm; padding-top: 2.5mm; border-top: 0.3mm solid var(--line); font-size: 7.5pt; color: var(--soft); break-inside: avoid; }
+}

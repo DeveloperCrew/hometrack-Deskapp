@@ -1,0 +1,54 @@
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.full { grid-column: 1 / -1; }
+.heading { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; }
+.lead { color: var(--ink-soft); margin: 2px 0 18px; }
+.items { width: 100%; border-collapse: collapse; }
+.items th { text-align: left; font-size: 12px; color: var(--ink-faint); font-weight: 600; padding: 0 6px 8px; }
+.items td { padding: 4px 6px; vertical-align: middle; }
+.cell { width: 100%; font: inherit; font-size: 13.5px; padding: 9px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-muted); }
+.cell:focus { outline: 2px solid var(--info); background: var(--surface); }
+.right { text-align: right !important; }
+.amount { font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.remove { border: 0; background: transparent; padding: 8px; border-radius: var(--radius-sm); color: var(--ink-faint); }
+.remove:hover:not(:disabled) { background: var(--bad-bg); color: var(--bad); }
+.remove:disabled { opacity: 0.3; cursor: not-allowed; }
+.add { margin-top: 12px; }
+.scroll { overflow-x: auto; }
+.review { display: flex; flex-direction: column; gap: 18px; }
+.block { background: var(--surface-muted); border-radius: var(--radius-md); padding: 14px 16px; }
+.blockTitle { font-size: 12px; color: var(--ink-faint); font-weight: 600; margin-bottom: 4px; }
+.strong { font-weight: 800; }
+.muted { color: var(--ink-soft); }
+.terms { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+.terms li + li { margin-top: 4px; }
+@media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+
+/* Create-flow additions */
+.blockTitle { display: flex; align-items: center; justify-content: space-between; }
+.edit { display: inline-flex; align-items: center; gap: 4px; border: 0; background: transparent; font-size: 12px; font-weight: 700; color: var(--info); padding: 2px 4px; border-radius: 6px; }
+.edit:hover { background: var(--info-bg); }
+.line { display: flex; justify-content: space-between; gap: 16px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.total { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 800; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; }
+.chip span { color: var(--ink-faint); font-weight: 600; }
+.chip:hover { background: var(--surface-muted); border-color: #d6d9df; }
+.chipOn { background: var(--ok-bg); border-color: transparent; color: var(--ok); }
+.chipOn span { color: inherit; opacity: 0.75; }
+.qty { display: inline-flex; align-items: center; gap: 4px; justify-content: flex-end; width: 100%; }
+.qty button { display: grid; place-items: center; width: 30px; height: 36px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); }
+.qty button:hover:not(:disabled) { background: var(--surface-muted); }
+.qty button:disabled { opacity: 0.35; cursor: not-allowed; }
+.qty input { width: 52px; font: inherit; font-size: 13.5px; text-align: center; padding: 9px 4px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-muted); -moz-appearance: textfield; }
+.qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.qty input:focus { outline: 2px solid var(--info); background: var(--surface); }
+.unit { min-width: 30px; font-size: 11.5px; font-weight: 700; color: var(--ink-faint); }
+
+/* Discount, private buying prices */
+.items th svg { vertical-align: -1px; margin-right: 2px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tools .add { margin-top: 0; }
+.discount { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.discountLabel { font-size: 13px; font-weight: 700; }
+.discountInput { width: 110px; text-align: right; }
+.discountNote { font-size: 12.5px; color: var(--ok); font-weight: 700; }

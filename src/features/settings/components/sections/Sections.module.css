@@ -1,0 +1,63 @@
+.pane { display: flex; flex-direction: column; min-width: 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: start; }
+.aside { position: sticky; top: calc(var(--topbar-h) + 14px); }
+.lead { font-size: 12.5px; color: var(--ink-soft); margin: -6px 0 18px; max-width: 64ch; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.wide { grid-column: 1 / -1; }
+.stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.rule { border-top: 1px solid var(--line); margin: 6px 0 2px; }
+.inline { margin-top: 10px; height: 34px; font-size: 12.5px; align-self: flex-start; }
+
+.rows { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; padding-top: 0; }
+.row:last-child { padding-bottom: 0; }
+.rowTitle { font-size: 13.5px; font-weight: 700; }
+.rowHint { font-size: 12px; color: var(--ink-faint); }
+.control { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+.control > :global(label) { width: 104px; }
+
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: start; }
+.brandGrid { display: flex; flex-direction: column; }
+
+.actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.action { display: flex; flex-direction: column; gap: 14px; justify-content: space-between; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 20px; }
+.actionHead { display: flex; flex-direction: column; gap: 8px; }
+.actionIcon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; background: var(--surface-muted); }
+.danger .actionIcon { background: var(--bad-bg); color: var(--bad); }
+.destroy, .destroyGhost { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 40px; padding: 0 16px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.destroy { border: 1px solid var(--bad); background: var(--bad); color: #fff; }
+.destroy:hover { background: #b51d28; }
+.destroyGhost { border: 1px solid var(--bad-bg); background: var(--bad-bg); color: var(--bad); }
+.destroyGhost:hover { border-color: var(--bad); }
+.confirm { display: flex; gap: 8px; flex-wrap: wrap; }
+.note { font-size: 13px; color: var(--ink-soft); padding: 0 0 4px; }
+
+@media (max-width: 1250px) { .split { grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; } .cols2 { grid-template-columns: 1fr; } }
+@media (max-width: 1100px) { .actions { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .split { grid-template-columns: 1fr; } .aside { position: static; max-width: 360px; } }
+@media (max-width: 700px) {
+  .grid { grid-template-columns: 1fr; }
+  .row { flex-direction: column; align-items: stretch; gap: 10px; }
+  .control { justify-content: flex-start; }
+}
+
+/* Saved terms and PDF layout */
+.template { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius-md); }
+.templateHead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+.accent { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.swatches { display: flex; align-items: center; gap: 8px; }
+.swatch { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; }
+.swatchOn { box-shadow: 0 0 0 2px var(--ink); }
+.colorInput { width: 34px; height: 30px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+.bankPreview { margin: 14px 0 0; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-muted); font: 12.5px/1.7 inherit; white-space: pre-wrap; }
+
+/* Admin profile: preview of the top bar user chip */
+.profileCard { display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface-muted); }
+.profileLabel { font-size: 12px; font-weight: 700; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.04em; }
+.profileUser { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow); }
+.profileAvatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--ink); color: #fff; font-weight: 800; font-size: 12px; }
+.profileAvatar img { width: 100%; height: 100%; object-fit: cover; }
+.profileText { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.profileText strong { font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profileText small { color: var(--ink-faint); font-size: 12px; }

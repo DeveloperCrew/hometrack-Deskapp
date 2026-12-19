@@ -1,0 +1,38 @@
+.root { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgb(21 23 28 / 55%); backdrop-filter: blur(2px); }
+.panel { display: flex; flex-direction: column; width: min(900px, 100%); max-height: 100%; background: var(--bg); border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgb(0 0 0 / 30%); overflow: hidden; transition: width 0.2s ease; }
+.wide { width: min(1280px, 100%); }
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px 12px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.title { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.title span { font-size: 13px; font-weight: 600; color: var(--ink-faint); }
+.actions { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.close { display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink-soft); }
+.close:hover { background: var(--neutral-bg); color: var(--ink); }
+.scroll { overflow: auto; padding: 20px 24px; }
+
+.body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.withDrawer { grid-template-columns: minmax(0, 1fr) 360px; }
+.drawer { min-width: 0; display: flex; flex-direction: column; gap: var(--gap); animation: slide-in 0.2s ease; }
+/* The panel is sticky on its own page; inside the popup it simply sits in the column. */
+.drawer > aside { position: static; }
+@keyframes slide-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .drawer { animation: none; } .panel { transition: none; } }
+
+@media (max-width: 1000px) {
+  .withDrawer { grid-template-columns: minmax(0, 1fr); }
+  .drawer { order: -1; }
+}
+@media (max-width: 600px) {
+  .root { padding: 0; }
+  .panel { border-radius: 0; height: 100%; }
+  .scroll { padding: 12px; }
+  .actions { width: 100%; margin-left: 0; }
+}
+
+@media print {
+  /* Print only the invoice: hide the app behind the popup, the popup chrome and the payment panel. */
+  :global(body):has(.root) > :not(.root) { display: none !important; }
+  .root { position: static; display: block; padding: 0; background: none; backdrop-filter: none; }
+  .panel { display: block; width: auto; max-height: none; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+  .scroll { overflow: visible; padding: 0; }
+  .body { display: block; }
+}

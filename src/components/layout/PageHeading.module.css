@@ -1,0 +1,5 @@
+.heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 6px 4px 2px; }
+.text { min-width: 0; }
+.title { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; line-height: 1.2; }
+.sub { color: var(--ink-soft); font-size: 13px; margin-top: 2px; }
+.action { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }

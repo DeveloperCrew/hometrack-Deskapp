@@ -1,0 +1,20 @@
+.screen { display: contents; }
+/* Cards in a row are the same height, so nothing hangs short */
+.split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.chartCard { display: flex; flex-direction: column; }
+.chartCard > svg { margin-block: auto; }
+.trio { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr); gap: var(--gap); align-items: stretch; }
+.legend { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+.legend i { width: 9px; height: 9px; border-radius: 3px; }
+.legend i + i, .legend i:nth-of-type(2) { margin-left: 10px; }
+.inv { background: var(--ink); }
+.rec { background: var(--ok); }
+.fine { font-size: 12px; color: var(--ink-faint); padding: 0 4px 4px; }
+
+.extra { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filterLabel { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.custom { display: flex; align-items: flex-end; gap: 12px; margin-left: auto; }
+
+@media (max-width: 1200px) { .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .split { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .trio { grid-template-columns: 1fr; } .custom { margin-left: 0; } }

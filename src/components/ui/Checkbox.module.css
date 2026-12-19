@@ -1,0 +1,5 @@
+.box { appearance: none; -webkit-appearance: none; display: block; margin: 0; width: 18px; height: 18px; border: 1.5px solid #c3c7d0; border-radius: 5px; background: var(--surface) center / 12px no-repeat; cursor: pointer; transition: background-color 0.12s, border-color 0.12s; }
+.box:hover { border-color: var(--ink-soft); }
+.box:checked, .box:indeterminate { background-color: var(--ink); border-color: var(--ink); }
+.box:checked { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.4 5 8.8l4.5-5.2'/%3E%3C/svg%3E"); }
+.box:indeterminate { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6h6'/%3E%3C/svg%3E"); }

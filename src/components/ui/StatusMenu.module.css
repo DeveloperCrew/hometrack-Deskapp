@@ -1,0 +1,10 @@
+.root { position: relative; }
+.trigger { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 8px 3px 3px; color: var(--ink-faint); }
+.trigger:hover { background: var(--surface-muted); color: var(--ink); }
+.menu { position: fixed; top: 0; left: 0; z-index: 60; width: 250px; margin: 0; padding: 6px; list-style: none; background: var(--surface); border-radius: var(--radius-md); box-shadow: 0 0 0 1px rgb(20 23 30 / 6%), 0 14px 36px rgb(20 23 30 / 16%); }
+.menu button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; border: 0; background: transparent; text-align: left; padding: 9px 10px; border-radius: var(--radius-sm); }
+.menu button:hover { background: var(--surface-muted); }
+.menu span { display: flex; flex-direction: column; }
+.menu strong { font-size: 13px; }
+.menu small { font-size: 11.5px; color: var(--ink-faint); }
+.menu svg { color: var(--ok); flex: none; }

@@ -1,0 +1,77 @@
+.doc { --orange: #ff8427; --black: #02130d; --paper-ink: #1b1d22; --paper-soft: #5d6370; --paper-line: #e3e5e8; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sheet { width: 210mm; min-height: 297mm; display: flex; flex-direction: column; background: #fff; color: var(--paper-ink); box-shadow: var(--shadow); font-size: 13.5px; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; overflow: hidden; }
+
+/* Header (page 1 only) */
+.head { position: relative; height: 38mm; flex: none; }
+.shape { position: absolute; inset: 0; width: 210mm; height: 38mm; }
+.logo { position: absolute; left: 16mm; top: 11mm; height: 20mm; width: auto; filter: brightness(0) invert(1); }
+.title { position: absolute; right: 16mm; top: 16mm; width: 58mm; }
+.title .h { font-size: 31px; line-height: 1; font-weight: 800; color: var(--orange); margin-bottom: 9px; }
+.title dl, .to dl { margin: 0; display: grid; gap: 3px; font-size: 12px; }
+.title dl div { display: grid; grid-template-columns: 22mm 1fr; }
+.title dt { font-weight: 700; }
+.title dd, .to dd { margin: 0; }
+
+.content { padding: 12mm 16mm 8mm; flex: 1; display: flex; flex-direction: column; }
+.cont { padding-top: 16mm; }
+
+/* Quotation to */
+.label { font-size: 12.5px; font-weight: 700; color: var(--orange); margin-bottom: 6px; }
+.to { margin-bottom: 9mm; }
+.name { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+.to dl div { display: grid; grid-template-columns: 18mm 1fr; }
+.to dt { font-weight: 700; }
+
+/* Cover letter */
+.subject { font-weight: 800; margin: 0 0 7mm; }
+.letter p { margin: 0 0 14px; }
+.clientsBox { margin-top: auto; padding-top: 8mm; }
+.clientsTitle { font-size: 16px; font-weight: 800; color: var(--black); margin: 0 0 4mm; padding-bottom: 6px; border-bottom: 2px solid var(--orange); }
+.clients { display: block; width: 100%; height: auto; }
+
+/* Items */
+.table { width: 100%; border-collapse: collapse; }
+.sectionTitle { font-size: 14px; font-weight: 800; color: var(--black); margin: 0 0 4mm; padding-bottom: 6px; border-bottom: 2px solid var(--orange); }
+.table th { border: 1px solid var(--black); background: var(--black); color: #fff; font-size: 12px; font-weight: 700; text-align: left; padding: 11px 12px; }
+.table th.hot { background: var(--orange); border-color: var(--orange); text-align: center; }
+.table tbody td { padding: 13px 12px; border: 1px solid var(--paper-line); }
+.table tbody td:nth-child(n+3) { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table tr { break-inside: avoid; }
+.table small { color: var(--paper-soft); font-size: 11.5px; font-weight: 600; }
+.no { width: 15mm; text-align: center !important; }
+.table th:nth-child(n+3), .table td:nth-child(n+3) { width: 29mm; }
+.table tfoot td { border: 0; padding: 0; }
+.table tfoot .gap { border: 0; }
+.table tfoot .tl, .table tfoot .tv { padding: 10px 12px; border: 1px solid var(--paper-line); text-align: center; font-variant-numeric: tabular-nums; }
+.table tfoot .tl { color: var(--paper-soft); }
+.table tfoot .tv { font-weight: 700; }
+.table tfoot .grand .tl, .table tfoot .grand .tv { background: var(--orange); color: #fff; font-weight: 800; border-color: var(--orange); font-size: 14px; }
+
+/* Terms */
+.termsBox { margin-top: 11mm; break-inside: avoid; }
+.terms { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.7; }
+.terms li { margin-bottom: 4px; }
+
+/* Thank you and signature */
+.close { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-top: 16mm; break-inside: avoid; }
+.thanks { font-size: 15px; font-weight: 800; padding-bottom: 6px; }
+.sign { display: flex; flex-direction: column; align-items: center; width: 62mm; border-top: 1px solid var(--paper-ink); padding-top: 5px; font-size: 12.5px; }
+.sign img { height: 17mm; width: auto; margin: -20mm 0 3mm; }
+.signName { font-weight: 800; }
+
+/* Footer */
+.foot { margin-top: auto; flex: none; }
+.contact { position: relative; display: flex; justify-content: space-between; gap: 10px; margin: 0 16mm; padding: 10px 0 12px; font-size: 11.5px; }
+.contact::before { content: ""; position: absolute; top: 0; left: 0; width: 60%; border-top: 1.5px solid var(--orange); }
+.contact span { display: inline-flex; align-items: center; gap: 6px; }
+.contact svg { color: var(--black); flex: none; }
+.bar { height: 7mm; background: var(--black); }
+
+@media print {
+  .doc { gap: 0; display: block; }
+  .sheet { box-shadow: none; break-after: page; }
+  .sheet:last-child { break-after: auto; }
+}
+
+/* Settings: footer note */
+.footNote { margin: -6px 16mm 8px; font-size: 10.5px; color: var(--paper-soft); }

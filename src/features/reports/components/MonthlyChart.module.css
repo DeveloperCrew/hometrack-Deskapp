@@ -1,0 +1,10 @@
+.svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.grid { stroke: var(--line); stroke-width: 1; }
+.tick { font-size: 11px; fill: var(--ink-faint); font-weight: 600; }
+.month { font-size: 12px; fill: var(--ink-faint); font-weight: 600; }
+.now { fill: var(--ink); font-weight: 800; }
+.invoiced { fill: var(--ink); }
+.received { fill: var(--ok); }
+.invoiced:hover, .received:hover { opacity: 0.8; }
+.empty { color: var(--ink-faint); padding: 40px 0; text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,13 @@
+.list { display: flex; align-items: center; gap: 12px; list-style: none; margin: 0; padding: 0; }
+.step { display: flex; align-items: center; gap: 9px; color: var(--ink-faint); font-weight: 600; font-size: 13px; }
+.step:not(:last-child)::after { content: ""; width: 36px; height: 2px; border-radius: 2px; background: var(--line); margin-left: 3px; }
+.hit { display: flex; align-items: center; gap: 9px; border: 0; background: transparent; padding: 0; font: inherit; color: inherit; }
+.hit:disabled { cursor: default; }
+.hit:not(:disabled):hover .label { color: var(--ink); text-decoration: underline; }
+.dot { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--neutral-bg); font-size: 12px; font-weight: 800; }
+.active { color: var(--ink); }
+.active .dot { background: var(--ink); color: #fff; }
+.done { color: var(--ink-soft); }
+.done .dot { background: var(--ok); color: #fff; }
+.done:not(:last-child)::after { background: var(--ok); }
+@media (max-width: 700px) { .label { display: none; } .active .label { display: inline; } .step:not(:last-child)::after { width: 14px; } }

@@ -1,0 +1,92 @@
+/* Shared list pattern: label on the left, amount on the right, a thin meter under it */
+.rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.name { display: flex; flex-direction: column; gap: 1px; font-size: 13px; font-weight: 700; line-height: 1.35; min-width: 0; overflow-wrap: anywhere; }
+.name small { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.value { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.value small { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.meter { display: block; height: 6px; border-radius: 6px; background: var(--neutral-bg); overflow: hidden; }
+.bar { display: block; height: 100%; min-width: 0; border-radius: 6px; background: var(--ink); }
+.empty { color: var(--ink-faint); padding: 28px 0; text-align: center; }
+
+/* Buckets with nothing in them step back so the money that matters stands out */
+.idle .name, .idle .value { color: var(--ink-faint); font-weight: 600; }
+
+/* Ageing: the later the money, the hotter the colour */
+.ok { background: var(--ok); }
+.d15 { background: #e3a21a; }
+.d30 { background: var(--accent); }
+.d30p { background: var(--bad); }
+.paid { background: var(--ok); }
+/* Quotation status colours match the status badges */
+.accepted { background: var(--ok); }
+.sent { background: var(--info); }
+.draft { background: var(--ink-faint); }
+.rejected { background: var(--bad); }
+.expired { background: var(--warn); }
+/* Payment modes */
+.upi { background: var(--ink); }
+.bank { background: var(--info); }
+.cash { background: var(--ok); }
+.cheque { background: #e3a21a; }
+
+.callout { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-muted); transition: background 0.15s; }
+.callout span { display: flex; flex-direction: column; min-width: 0; }
+.callout strong { font-size: 13px; }
+.callout small { font-size: 12px; color: var(--ink-soft); }
+.callout svg { flex: none; color: var(--ink-soft); }
+.callout:hover { background: var(--accent-bg); }
+.urgent { background: var(--bad-bg); }
+.urgent small, .urgent svg { color: var(--bad); }
+.urgent:hover { background: #fbd9dd; }
+
+.win { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.win strong { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.win span { color: var(--ink-soft); font-size: 12.5px; }
+
+/* Payment modes: a donut that takes the spare height of the card, legend underneath */
+.donutWrap { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 4px 0 20px; }
+.donut { position: relative; width: 100%; max-width: 250px; aspect-ratio: 1; }
+.donut svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
+.track, .arc { fill: none; stroke-width: 13; }
+.track { stroke: var(--neutral-bg); }
+.arc { transition: opacity 0.15s; }
+.arc:hover { opacity: 0.8; }
+.arc.upi { stroke: var(--ink); }
+.arc.bank { stroke: var(--info); }
+.arc.cash { stroke: var(--ok); }
+.arc.cheque { stroke: #e3a21a; }
+.centre { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+.centre small { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.centre strong { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.legendList { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.mode { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mode .name { flex-direction: row; align-items: center; gap: 8px; }
+.mode .name small { margin-left: 2px; }
+.dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+
+/* Cards in a row share one height: the list takes the spare room and any callout stays at the foot.
+   This used to be called .fill, the same name as the meter bar, which painted whole cards black. */
+.stretch { display: flex; flex-direction: column; }
+.stretch > .rows { flex: 1; justify-content: space-between; }
+.stretch > .win, .stretch > .legendList { flex: none; }
+.stretch > .callout { margin-top: 20px; }
+.stretch > .empty { margin: auto 0; }
+
+/* On paper the cards are tighter so the overview fits in fewer sheets */
+@media print {
+  .rows { gap: 9px; }
+  .head { margin-bottom: 4px; }
+  .name, .value { font-size: 9pt; }
+  .name small, .value small, .foot, .win span, .callout small, .centre small { font-size: 7.5pt; }
+  .callout { margin-top: 10px; padding: 7px 10px; }
+  .callout strong { font-size: 8.5pt; }
+  .stretch > .callout { margin-top: 10px; }
+  .win { margin-bottom: 10px; }
+  .win strong { font-size: 20pt; }
+  .donutWrap { padding: 0 0 10px; }
+  .donut { max-width: 40mm; }
+  .centre strong { font-size: 10pt; }
+  .legendList { padding-top: 8px; gap: 8px; }
+}

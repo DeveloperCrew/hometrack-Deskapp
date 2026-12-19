@@ -1,0 +1,4 @@
+.shell { min-height: 100vh; }
+.main { margin-left: var(--sidebar-w); min-height: 100vh; display: flex; flex-direction: column; }
+.content { flex: 1; padding: 14px 14px 24px; display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+@media (max-width: 900px) { .main { margin-left: 0; padding-bottom: 76px; } .content { padding: 10px 10px 24px; } }
