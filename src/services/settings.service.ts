@@ -1,5 +1,5 @@
 import { COMPANY, DEFAULT_TERMS } from "@/config/company";
-import { readStorage, writeStorage } from "@/lib/storage";
+import { clearStorage, readStorage, writeStorage } from "@/lib/storage";
 import type { AppSettings, FirstPage, PdfOptions } from "@/types/settings";
 
 export const DEFAULT_LETTER_BODY = [
@@ -138,13 +138,7 @@ export function importBackup(text: string): void {
  * Quotations and invoices are saved as empty lists rather than removed, because a missing list loads the demo data.
  */
 export function clearAllData(): void {
-  const ls = window.localStorage;
-  const ours: string[] = [];
-  for (let n = 0; n < ls.length; n++) {
-    const k = ls.key(n);
-    if (k?.startsWith("hometrack:")) ours.push(k);
-  }
-  for (const k of ours) ls.removeItem(k);
+  clearStorage();
   writeStorage("quotations", []);
   writeStorage("invoices", []);
   window.dispatchEvent(new Event("hometrack:settings"));
