@@ -1,8 +1,8 @@
 import { discountAmount } from "@/lib/calc";
 import { formatCurrency, formatShort } from "@/lib/format";
-import { addDays, daysBetween, invoiceTotal, lastPaymentDate, todayIso } from "@/lib/invoice-calc";
+import { addDays, daysBetween, invoiceSubtotal, invoiceTotal, lastPaymentDate, todayIso } from "@/lib/invoice-calc";
 import type { Invoice, InvoiceStatus, Payment, PaymentMode } from "@/types/invoice";
-import type { LineItem, Quotation } from "@/types/quotation";
+import type { DiscountType, LineItem, Quotation } from "@/types/quotation";
 import { formatBank, splitLines } from "@/lib/document-options";
 import type { AppSettings } from "@/types/settings";
 import type { InvoiceEdit } from "@/services/invoice.service";
@@ -23,6 +23,8 @@ export const DUE_PRESETS = [
   { id: "30", label: "30 days" },
 ];
 
+export const DISCOUNT_TYPES: { id: DiscountType; label: string }[] = [{ id: "fixed", label: "₹ Amount" }, { id: "percent", label: "% Percent" }];
+
 export const newItem = (): LineItem => ({ id: crypto.randomUUID(), name: "", unitPrice: 0, qty: 1 });
 
 export const emptyDraft = (): InvoiceDraft => {
@@ -30,7 +32,7 @@ export const emptyDraft = (): InvoiceDraft => {
   return {
     customer: "", address: "", phone: "", email: "",
     date, dueDate: addDays(date, 7),
-    items: [newItem()], discount: 0,
+    items: [newItem()], discount: 0, discountType: "fixed",
     advance: 0, advanceMode: "upi", paymentDetails: "", notes: "", terms: "",
   };
 };
@@ -43,15 +45,22 @@ export const applyDefaults = (d: InvoiceDraft, s: AppSettings): InvoiceDraft => 
 /** Copies what the quotation already says. Everything stays editable. */
 export const fromQuotation = (q: Quotation): Partial<InvoiceDraft> => ({
   customer: q.customer, address: q.address ?? "", phone: q.phone ?? "", email: q.email ?? "",
-  quotationId: q.id, quotationNumber: q.number, discount: discountAmount(q),
+  quotationId: q.id, quotationNumber: q.number,
+  ...(q.discountType === "percent" ? { discountType: "percent" as const, discount: q.discountValue ?? 0 } : { discountType: "fixed" as const, discount: discountAmount(q) }),
   items: q.items.map((i) => ({ ...i, id: crypto.randomUUID() })),
 });
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+/** The ₹ taken off: the amount typed, or the percent typed worked out on the items as they stand now. */
+export const draftDiscount = (d: InvoiceDraft): number =>
+  d.discountType === "percent" ? round2((invoiceSubtotal({ items: d.items }) * Math.min(Math.max(0, d.discount), 100)) / 100) : Math.max(0, d.discount);
 
 export function draftToInvoice(d: InvoiceDraft): Omit<Invoice, "id" | "number"> {
   const base = {
     customer: d.customer.trim(), address: d.address.trim(), phone: d.phone.trim(), email: d.email.trim(),
     quotationId: d.quotationId, quotationNumber: d.quotationNumber,
-    date: d.date, dueDate: d.dueDate, discount: d.discount,
+    date: d.date, dueDate: d.dueDate, discount: draftDiscount(d), discountPercent: d.discountType === "percent" ? Math.min(Math.max(0, d.discount), 100) : undefined,
     items: d.items.map((i) => ({ ...i, name: i.name.trim(), unit: i.unit?.trim() || undefined })),
     paymentDetails: d.paymentDetails.trim() || undefined, notes: d.notes.trim() || undefined,
     terms: splitLines(d.terms).length ? splitLines(d.terms) : undefined,
@@ -66,14 +75,15 @@ export function draftToInvoice(d: InvoiceDraft): Omit<Invoice, "id" | "number"> 
 export const invoiceToDraft = (i: Invoice): InvoiceDraft => ({
   customer: i.customer, address: i.address ?? "", phone: i.phone ?? "", email: i.email ?? "",
   quotationId: i.quotationId, quotationNumber: i.quotationNumber,
-  date: i.date, dueDate: i.dueDate, items: i.items, discount: i.discount,
+  date: i.date, dueDate: i.dueDate, items: i.items,
+  discountType: i.discountPercent !== undefined ? "percent" : "fixed", discount: i.discountPercent ?? i.discount,
   advance: 0, advanceMode: "upi", paymentDetails: i.paymentDetails ?? "", notes: i.notes ?? "", terms: (i.terms ?? []).join("\n"),
 });
 
 /** Only what the form edits. */
 export function draftToEdit(d: InvoiceDraft): InvoiceEdit {
-  const { customer, address, phone, email, date, dueDate, items, discount, paymentDetails, notes, terms } = draftToInvoice(d);
-  return { customer, address, phone, email, date, dueDate, items, discount, paymentDetails, notes, terms };
+  const { customer, address, phone, email, date, dueDate, items, discount, discountPercent, paymentDetails, notes, terms } = draftToInvoice(d);
+  return { customer, address, phone, email, date, dueDate, items, discount, discountPercent, paymentDetails, notes, terms };
 }
 
 /** The first thing stopping the invoice from being saved, in words. Empty when it is ready. `paid` is what a saved bill has already received. */

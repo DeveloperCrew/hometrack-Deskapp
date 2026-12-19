@@ -30,7 +30,9 @@ export interface Invoice {
   date: string;
   dueDate: string;
   items: LineItem[]; // typed by hand, no stock list behind it
-  discount: number; // flat ₹ off the subtotal
+  discount: number; // flat ₹ off the subtotal. Always the amount, even when it was typed as a percent
+  /** Set when the discount was typed as a percent. `discount` holds the ₹ that percent came to. */
+  discountPercent?: number;
   payments: Payment[]; // recorded by hand as money arrives
   paymentDetails?: string; // bank / UPI lines printed on the invoice
   notes?: string;

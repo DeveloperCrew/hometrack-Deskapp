@@ -10,19 +10,25 @@ import { formatAmount, formatCurrency, formatDate } from "@/lib/format";
 import { grandTotal } from "@/lib/calc";
 import { invoiceHref } from "@/lib/links";
 import { isCurrent, quoteLabel } from "@/lib/quotation";
-import { addDays, amountPaid, daysBetween, invoiceStatus, invoiceTotal } from "@/lib/invoice-calc";
+import { addDays, amountPaid, daysBetween, invoiceDiscount, invoiceStatus, invoiceTotal } from "@/lib/invoice-calc";
 import { DuplicateBillError, invoiceService } from "@/services/invoice.service";
 import { quotationService } from "@/services/quotation.service";
 import type { Invoice } from "@/types/invoice";
-import type { LineItem, Quotation } from "@/types/quotation";
+import type { DiscountType, LineItem, Quotation, QuotationStatus } from "@/types/quotation";
 import type { InvoiceDraft } from "../types";
 import { settingsService } from "@/services/settings.service";
-import { DUE_PRESETS, MODES, applyDefaults, draftIssue, draftToEdit, draftToInvoice, emptyDraft, fromQuotation, invoiceToDraft, newItem } from "../utils";
+import { DISCOUNT_TYPES, DUE_PRESETS, MODES, applyDefaults, draftDiscount, draftIssue, draftToEdit, draftToInvoice, emptyDraft, fromQuotation, invoiceToDraft, newItem } from "../utils";
 import { InvoiceStatusBadge } from "./InvoiceStatusBadge";
 import { ChoiceGroup } from "./ChoiceGroup";
 import { TermsPicker } from "@/features/settings/components/TermsPicker";
 import { InvoiceSummary } from "./InvoiceSummary";
 import styles from "./InvoiceForm.module.css";
+
+/** A quotation can be billed once, unless that bill was cancelled. Rejected ones cannot be billed; drafts and sent ones can, and become Accepted when billed. */
+const BILLABLE: { status: QuotationStatus; label: string }[] = [
+  { status: "accepted", label: "Accepted" }, { status: "sent", label: "Sent" }, { status: "draft", label: "Draft" }, { status: "expired", label: "Expired" },
+];
+const isBillable = (q: Quotation, bills: Invoice[]) => isCurrent(q) && BILLABLE.some((b) => b.status === q.status) && !bills.some((i) => i.quotationId === q.id && !i.cancelledAt);
 
 /** New invoice, or (on /billing/[id]/edit) changes to a saved one. */
 export function InvoiceForm() {
@@ -55,7 +61,7 @@ export function InvoiceForm() {
       const last = [...inv].sort((a, b) => b.number - a.number).find((i) => i.paymentDetails);
       // Opening from a quotation: /billing/new?quotation=q-452
       const wanted = new URLSearchParams(window.location.search).get("quotation");
-      const from = qs.find((q) => q.id === wanted && q.status === "accepted" && isCurrent(q) && !inv.some((i) => i.quotationId === q.id && !i.cancelledAt));
+      const from = qs.find((q) => q.id === wanted && isBillable(q, inv));
       const settings = settingsService.get();
       setDraft((d) => {
         const base = applyDefaults(d, settings);
@@ -67,7 +73,16 @@ export function InvoiceForm() {
 
   const change = (patch: Partial<InvoiceDraft>) => setDraft((d) => ({ ...d, ...patch }));
   const nextNumber = existing?.number ?? Math.max(0, ...invoices.map((i) => i.number)) + 1;
-  const ready = quotes.filter((q) => q.status === "accepted" && isCurrent(q) && !invoices.some((i) => i.quotationId === q.id && !i.cancelledAt)).sort((a, b) => b.number - a.number);
+  const ready = quotes.filter((q) => isBillable(q, invoices)).sort((a, b) => b.number - a.number);
+  const picked = ready.find((q) => q.id === draft.quotationId);
+  const subtotalOf = (items: LineItem[]) => items.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  // Switching between ₹ and % keeps the same discount, written the other way.
+  const setDiscountType = (discountType: DiscountType) => {
+    if (discountType === draft.discountType) return;
+    const sub = subtotalOf(draft.items);
+    const amount = draftDiscount(draft);
+    change({ discountType, discount: discountType === "percent" ? (sub > 0 ? Math.round((amount / sub) * 10000) / 100 : 0) : amount });
+  };
 
   // When editing, the summary keeps showing the payments already received.
   const preview: Invoice = useMemo(() => (existing ? { ...draftToInvoice(draft), id: existing.id, number: existing.number, payments: existing.payments } : { ...draftToInvoice(draft), id: "", number: nextNumber }), [draft, nextNumber, existing]);
@@ -96,6 +111,8 @@ export function InvoiceForm() {
         return;
       }
       const created = await invoiceService.create(draftToInvoice(draft));
+      // Billing a quotation that was still Draft or Sent means the customer said yes, so it becomes Accepted.
+      if (picked && picked.status !== "accepted") await quotationService.updateStatus(picked.id, "accepted").catch(() => undefined);
       toast(`INV-${created.number} for ${created.customer}, ${formatCurrency(invoiceTotal(created))}. Record payments on it as they arrive.`, "success", { title: "Invoice created" });
       router.push(invoiceHref(created.id));
     } catch (e) {
@@ -129,13 +146,16 @@ export function InvoiceForm() {
           {!existing && ready.length > 0 && (
             <section className={`${styles.section} ${styles.from}`}>
               <div className={styles.fromText}>
-                <h2 className={styles.heading}>Start from an accepted quotation</h2>
-                <p className={styles.lead}>Copies the customer and items. You can still change anything.</p>
+                <h2 className={styles.heading}>Start from a quotation</h2>
+                <p className={styles.lead}>{picked && picked.status !== "accepted" ? `${quoteLabel(picked)} is ${picked.status}. It will be marked Accepted when you save this bill.` : "Copies the customer, items and discount. You can still change anything."}</p>
               </div>
               <div className={styles.fromPick}>
-                <select aria-label="Accepted quotation" className={styles.select} value={draft.quotationId ?? ""} onChange={(e) => { const q = ready.find((r) => r.id === e.target.value); if (q) change(fromQuotation(q)); }}>
+                <select aria-label="Quotation to bill" className={styles.select} value={draft.quotationId ?? ""} onChange={(e) => { const q = ready.find((r) => r.id === e.target.value); if (q) change(fromQuotation(q)); }}>
                   <option value="">Choose a quotation</option>
-                  {ready.map((q) => <option key={q.id} value={q.id}>{quoteLabel(q)}, {q.customer}, {formatCurrency(grandTotal(q))}</option>)}
+                  {BILLABLE.map(({ status, label }) => {
+                    const group = ready.filter((q) => q.status === status);
+                    return group.length > 0 && <optgroup key={status} label={label}>{group.map((q) => <option key={q.id} value={q.id}>{quoteLabel(q)}, {q.customer}, {formatCurrency(grandTotal(q))}</option>)}</optgroup>;
+                  })}
                 </select>
                 {draft.quotationId && <Button variant="ghost" onClick={() => setDraft({ ...applyDefaults(emptyDraft(), settingsService.get()), paymentDetails: draft.paymentDetails })}><X size={15} /> Clear</Button>}
               </div>
@@ -188,7 +208,17 @@ export function InvoiceForm() {
           <section className={styles.section}>
             <h2 className={styles.heading}>Discount</h2>
             <div className={styles.grid}>
-              <TextField label="Discount (₹)" type="number" min={0} value={draft.discount || ""} placeholder="0" onChange={(e) => change({ discount: Number(e.target.value) })} hint="Taken off the subtotal" />
+              <div className={`${styles.field} ${styles.full}`}>
+                <span className={styles.fieldLabel}>Discount type</span>
+                <ChoiceGroup label="Discount type" value={draft.discountType} options={DISCOUNT_TYPES} onChange={setDiscountType} />
+              </div>
+              <TextField
+                label={draft.discountType === "percent" ? "Discount (%)" : "Discount (₹)"}
+                type="number" min={0} max={draft.discountType === "percent" ? 100 : undefined}
+                value={draft.discount || ""} placeholder="0"
+                onChange={(e) => change({ discount: Math.max(0, draft.discountType === "percent" ? Math.min(Number(e.target.value), 100) : Number(e.target.value)) })}
+                hint={draft.discountType === "percent" && draft.discount > 0 ? `− ${formatCurrency(invoiceDiscount(preview))} off the subtotal` : "Taken off the subtotal"}
+              />
             </div>
           </section>
 

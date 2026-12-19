@@ -30,7 +30,7 @@ export function InvoiceSummary({ invoice: i, hint, children }: Props) {
 
       <dl className={`${styles.rows} ${styles.sums}`}>
         <div><dt>Subtotal</dt><dd>₹{formatAmount(invoiceSubtotal(i))}</dd></div>
-        {discount > 0 && <div><dt>Discount</dt><dd>− ₹{formatAmount(discount)}</dd></div>}
+        {discount > 0 && <div><dt>Discount{i.discountPercent ? ` (${i.discountPercent}%)` : ""}</dt><dd>− ₹{formatAmount(discount)}</dd></div>}
         <div className={styles.strong}><dt>Invoice total</dt><dd>₹{formatAmount(invoiceTotal(i))}</dd></div>
         {paid > 0 && <div><dt>Advance received</dt><dd>− ₹{formatAmount(paid)}</dd></div>}
       </dl>

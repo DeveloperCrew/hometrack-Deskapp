@@ -131,7 +131,7 @@ export function InvoiceDocument({ invoice: i }: { invoice: Invoice }) {
               <table className={styles.totals}>
                 <tbody>
                   {discount > 0 && <tr><td className={styles.tl}>Subtotal</td><td className={styles.tv}>{formatAmount(invoiceSubtotal(i))}</td></tr>}
-                  {discount > 0 && <tr><td className={styles.tl}>Discount</td><td className={styles.tv}>− {formatAmount(discount)}</td></tr>}
+                  {discount > 0 && <tr><td className={styles.tl}>Discount{i.discountPercent ? ` (${i.discountPercent}%)` : ""}</td><td className={styles.tv}>− {formatAmount(discount)}</td></tr>}
                   <tr><td className={`${styles.tl} ${styles.bold}`}>Total</td><td className={styles.tv}>₹{formatAmount(invoiceTotal(i))}</td></tr>
                   {paid > 0 && <tr><td className={styles.tl}>Received</td><td className={styles.tv}>− {formatAmount(paid)}</td></tr>}
                   <tr className={styles.grand}><td className={styles.tl}>Balance due</td><td className={styles.tv}>₹{formatAmount(balance)}</td></tr>

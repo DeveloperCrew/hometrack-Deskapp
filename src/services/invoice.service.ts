@@ -16,7 +16,7 @@ export class DuplicateBillError extends Error {
 }
 
 /** The parts of a bill that can be edited by hand. */
-export type InvoiceEdit = Pick<Invoice, "customer" | "address" | "phone" | "email" | "date" | "dueDate" | "items" | "discount" | "paymentDetails" | "notes" | "terms">;
+export type InvoiceEdit = Pick<Invoice, "customer" | "address" | "phone" | "email" | "date" | "dueDate" | "items" | "discount" | "discountPercent" | "paymentDetails" | "notes" | "terms">;
 
 const log = (i: Invoice, text: string): Invoice => ({ ...i, activity: [...(i.activity ?? []), { at: new Date().toISOString(), text }] });
 const live = (i: Invoice) => !i.cancelledAt;

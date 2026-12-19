@@ -1,4 +1,4 @@
-import type { LineItem } from "@/types/quotation";
+import type { DiscountType, LineItem } from "@/types/quotation";
 import type { PaymentMode } from "@/types/invoice";
 
 export interface InvoiceDraft {
@@ -11,7 +11,9 @@ export interface InvoiceDraft {
   date: string;
   dueDate: string;
   items: LineItem[];
+  /** The number typed: rupees when discountType is "fixed", a percent when it is "percent". */
   discount: number;
+  discountType: DiscountType;
   advance: number;
   advanceMode: PaymentMode;
   paymentDetails: string;
