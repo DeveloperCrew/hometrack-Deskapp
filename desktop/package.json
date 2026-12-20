@@ -13,12 +13,46 @@
   "build": {
     "appId": "com.hometrack.billing",
     "productName": "Hometrack Billing",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["main.js", "preload.js"],
-    "extraResources": [{ "from": "server", "to": "server", "filter": ["**/*", ".next/**/*", "node_modules/**/*"] }],
-    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true },
-    "mac": { "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "category": "public.app-category.business" },
-    "linux": { "target": ["AppImage"], "category": "Office" }
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.business"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Office"
+    },
+    "afterPack": "afterPack.js"
   }
 }
